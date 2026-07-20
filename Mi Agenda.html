@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mi Agenda</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzJDNEE1MiIvPgogIDxyZWN0IHg9IjciIHk9IjEwIiB3aWR0aD0iMTgiIGhlaWdodD0iMTUiIHJ4PSIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNGNEVGRTMiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPGxpbmUgeDE9IjciIHkxPSIxNC41IiB4Mj0iMjUiIHkyPSIxNC41IiBzdHJva2U9IiNGNEVGRTMiIHN0cm9rZS13aWR0aD0iMS44Ii8+CiAgPGxpbmUgeDE9IjExLjUiIHkxPSI3IiB4Mj0iMTEuNSIgeTI9IjExLjUiIHN0cm9rZT0iI0M5QTg3NiIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIyMC41IiB5MT0iNyIgeDI9IjIwLjUiIHkyPSIxMS41IiBzdHJva2U9IiNDOUE4NzYiIHN0cm9rZS13aWR0aD0iMS44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIxMiIgY3k9IjE5LjUiIHI9IjEuMyIgZmlsbD0iI0M5QTg3NiIvPgogIDxjaXJjbGUgY3g9IjE2LjUiIGN5PSIxOS41IiByPSIxLjMiIGZpbGw9IiNGNEVGRTMiLz4KICA8Y2lyY2xlIGN4PSIyMSIgY3k9IjE5LjUiIHI9IjEuMyIgZmlsbD0iI0Y0RUZFMyIvPgo8L3N2Zz4=" />
+<style>
+  :root{
+    --bg: #EFF1EC;
+    --surface: #FFFFFF;
+    --ink: #24302F;
+    --muted: #6B7671;
+    --primary: #2C4A52;
+    --primary-light: #3E6570;
+    --sage: #7C9885;
+    --sand: #C9A876;
+    --border: #DCDCD2;
+    --green: #6B9B7C;
+    --amber: #D4A94F;
+    --red: #C0605A;
+    --gray: #9B9B93;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --shadow: 0 1px 2px rgba(36,48,47,0.06), 0 4px 16px rgba(36,48,47,0.06);
+    --font-display: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'SF Mono', 'Consolas', 'Menlo', 'Courier New', monospace;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{
+    margin:0;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle, rgba(44,74,82,0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea{ font-family: inherit; font-size: 14px; color: inherit; }
+  button{ cursor:pointer; }
+  h1,h2,h3{ font-family: var(--font-display); font-weight:600; margin:0; }
+  p{ margin:0; }
+  .muted{ color: var(--muted); }
+  .eyebrow{ font-family: var(--font-mono); font-size:11px; letter-spacing:.14em; color: var(--muted); text-transform:uppercase; margin:0 0 4px; }
+  :focus-visible{ outline: 2px solid var(--primary-light); outline-offset: 2px; }
+
+  /* ---------- Buttons ---------- */
+  .btn{ border:1px solid transparent; border-radius: var(--radius-sm); padding: 10px 18px; font-weight:600; transition: transform .08s ease, background .15s ease, border-color .15s ease; }
+  .btn:active{ transform: translateY(1px); }
+  .btn-primary{ background: var(--primary); color:#fff; }
+  .btn-primary:hover{ background: var(--primary-light); }
+  .btn-ghost{ background: transparent; color: var(--primary); border-color: var(--border); }
+  .btn-ghost:hover{ background: rgba(44,74,82,0.06); }
+  .btn-danger{ background: transparent; color: var(--red); border-color: var(--red); }
+  .btn-danger:hover{ background: rgba(192,96,90,0.08); }
+  .btn-sm{ padding: 6px 12px; font-size:13px; }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .icon-btn{ background:none; border:none; color: var(--muted); font-size:15px; padding:2px 6px; border-radius: var(--radius-sm); }
+  .icon-btn:hover{ background: rgba(44,74,82,0.08); color: var(--ink); }
+
+  /* ---------- Onboarding ---------- */
+  .onboard-screen{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .onboard-card{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); padding:40px; width:100%; max-width:420px; text-align:center; }
+  .onboard-mark{ width:48px; height:48px; margin:0 auto 18px; border-radius:50%; background: var(--primary); color:#fff; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:20px; }
+  .onboard-card h1{ font-size:24px; margin: 6px 0 18px; line-height:1.3; }
+  .onboard-card input[type=text]{ width:100%; padding:12px 14px; border:1px solid var(--border); border-radius: var(--radius-sm); margin-bottom:16px; background:#fff; }
+  .onboard-actions{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .onboard-card .btn{ width:100%; }
+  .onboard-actions .btn{ width:auto; flex:1; }
+
+  /* ---------- App shell ---------- */
+  .app-shell{ max-width:1180px; margin:0 auto; padding: 32px 24px 64px; }
+  .topbar{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:28px; }
+  .topbar h1{ font-size:28px; display:flex; align-items:center; gap:8px; }
+  .topbar-actions{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .file-chip{ font-family: var(--font-mono); font-size:12px; background: rgba(44,74,82,0.08); color: var(--primary); padding:7px 12px; border-radius:20px; white-space:nowrap; }
+  .reconnect-banner{ display:flex; align-items:center; gap:12px; background: rgba(212,169,79,0.15); border:1px solid rgba(212,169,79,0.45); padding:10px 16px; border-radius: var(--radius-sm); margin-bottom:20px; font-size:13px; flex-wrap:wrap; }
+  .reconnect-banner.error-banner{ background: rgba(192,96,90,0.12); border-color: rgba(192,96,90,0.4); }
+
+  .main-grid{ display:grid; grid-template-columns: 1fr 300px; gap:24px; align-items:start; }
+  @media (max-width: 860px){ .main-grid{ grid-template-columns: 1fr; } }
+
+  .search-box{ position:relative; margin-bottom:24px; }
+  .search-box input{ width:100%; padding:12px 16px; border:1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); box-shadow: var(--shadow); }
+  .search-results{ display:none; position:absolute; top:calc(100% + 6px); left:0; right:0; background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 12px 32px rgba(36,48,47,0.18); max-height:360px; overflow-y:auto; z-index:50; }
+  .search-results.open{ display:block; }
+  .search-result{ display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border-bottom:1px solid var(--border); cursor:pointer; }
+  .search-result:last-child{ border-bottom:none; }
+  .search-result:hover{ background: rgba(44,74,82,0.05); }
+  .search-result-body{ flex:1; min-width:0; }
+
+  .agenda-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap:16px; }
+  .agenda-card{ position:relative; background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-md); padding:18px; text-align:left; display:flex; flex-direction:column; gap:10px; min-height:150px; box-shadow: var(--shadow); transition: transform .12s ease, box-shadow .12s ease; }
+  .agenda-card:hover{ transform: translateY(-2px); box-shadow: 0 6px 20px rgba(36,48,47,0.1); }
+  .agenda-card::before{ content:""; position:absolute; top:0; left:0; right:0; height:5px; border-radius: var(--radius-md) var(--radius-md) 0 0; background: var(--card-color, var(--primary)); }
+  .agenda-icon{ width:34px; height:34px; display:flex; align-items:center; justify-content:center; }
+  .agenda-icon svg{ width:24px; height:24px; }
+  .agenda-name{ font-family: var(--font-display); font-size:16px; font-weight:700; }
+  .agenda-meta{ font-family: var(--font-mono); font-size:11px; color: var(--muted); }
+  .agenda-badge{ align-self:flex-start; font-family: var(--font-mono); font-size:11px; background: rgba(44,74,82,0.08); color: var(--primary); padding:3px 8px; border-radius:20px; margin-top:auto; }
+  .agenda-card-new{ align-items:center; justify-content:center; color: var(--muted); border-style:dashed; }
+  .agenda-card-new:hover{ color: var(--primary); border-color: var(--primary-light); }
+  .agenda-card-new .plus{ font-size:26px; line-height:1; }
+
+  .important-panel{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); padding:18px; max-height: 50vh; overflow-y:auto; }
+  .important-panel h2{ font-size:15px; letter-spacing:.05em; text-transform:uppercase; font-family: var(--font-mono); color: var(--primary); margin-bottom:12px; }
+  .important-list{ display:flex; flex-direction:column; gap:10px; }
+  .empty-note{ font-size:13px; color: var(--muted); }
+  .reminder-item{ border-left:4px solid var(--gray); background: rgba(0,0,0,0.015); border-radius:0 var(--radius-sm) var(--radius-sm) 0; padding:10px 12px; cursor:pointer; }
+  .reminder-item:hover{ background: rgba(44,74,82,0.05); }
+  .reminder-item.u-green{ border-color: var(--green); }
+  .reminder-item.u-amber{ border-color: var(--amber); }
+  .reminder-item.u-red{ border-color: var(--red); animation: pulse 1.6s ease-in-out infinite; }
+  .reminder-item.u-gray{ border-color: var(--gray); opacity:.75; }
+  @media (prefers-reduced-motion: reduce){ .reminder-item.u-red{ animation:none; } }
+  @keyframes pulse{ 0%,100%{ background: rgba(192,96,90,0.05);} 50%{ background: rgba(192,96,90,0.16);} }
+  .reminder-title{ font-size:13px; font-weight:700; margin-bottom:2px; }
+  .reminder-sub{ font-size:12px; color: var(--muted); }
+
+  /* ---------- Agenda detail ---------- */
+  .agenda-header{ display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:8px; }
+  .agenda-header h1{ font-size:26px; }
+  .agenda-header-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .agenda-sub-actions{ display:flex; gap:14px; margin: 6px 0 22px; flex-wrap:wrap; }
+  .agenda-sub-actions button{ background:none; border:none; color: var(--muted); font-size:12px; text-decoration:underline; padding:0; }
+  .agenda-sub-actions button:hover{ color: var(--red); }
+
+  .calendar-card{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-md); box-shadow: var(--shadow); padding:20px; }
+  .calendar-toolbar{ display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:10px; }
+  .month-nav{ display:flex; align-items:center; gap:10px; }
+  .month-nav h2{ font-size:19px; min-width:170px; text-align:center; }
+  .month-nav button{ background: var(--bg); border:1px solid var(--border); border-radius:50%; width:30px; height:30px; }
+  .month-nav button:hover{ background: rgba(44,74,82,0.08); }
+
+  table.calendar{ width:100%; border-collapse:collapse; table-layout:fixed; }
+  table.calendar th{ font-family: var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color: var(--muted); font-weight:600; padding:8px 4px; text-align:left; border-bottom:1px solid var(--border); }
+  table.calendar td{ border:1px solid var(--border); vertical-align:top; height:96px; padding:6px; cursor:pointer; transition: background .1s ease; }
+  table.calendar td:hover{ background: rgba(44,74,82,0.05); }
+  table.calendar td.out-month{ color: #b9bdb5; background: rgba(0,0,0,0.012); }
+  table.calendar td.is-today{ background: rgba(124,152,133,0.12); }
+  .day-num{ font-family: var(--font-mono); font-size:12px; font-weight:600; }
+  .day-dots{ display:flex; flex-direction:column; gap:2px; margin-top:5px; }
+  .day-plan-line{ display:flex; align-items:center; gap:4px; overflow:hidden; }
+  .day-plan-dot{ width:6px; height:6px; min-width:6px; border-radius:50%; }
+  .day-plan-dot.urgent{ box-shadow:0 0 0 2px rgba(192,96,90,0.3); }
+  .day-plan-label{ flex:1; min-width:0; font-family: var(--font-mono); font-size:9px; line-height:1.2; color: var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .day-plan-more{ font-family: var(--font-mono); font-size:9px; color: var(--muted); padding-left:10px; }
+  .day-plan-line.done .day-plan-label{ text-decoration: line-through; color: #b9bdb5; }
+  .day-plan-check{ width:10px; height:10px; min-width:10px; flex-shrink:0; }
+
+  .side-panels{ display:flex; flex-direction:column; gap:20px; position:sticky; top:24px; }
+
+  /* ---------- Modals ---------- */
+  .modal-overlay{ position:fixed; inset:0; background: rgba(36,48,47,0.42); display:flex; align-items:center; justify-content:center; padding:20px; z-index:100; }
+  .modal{ background: var(--surface); border-radius: var(--radius-md); box-shadow: 0 20px 60px rgba(0,0,0,0.25); width:100%; max-width:520px; max-height:88vh; overflow-y:auto; padding:26px 26px 22px; position:relative; }
+  .modal h2{ font-size:20px; margin-bottom:18px; padding-right:24px; }
+  .modal-close{ position:absolute; top:16px; right:16px; background:none; border:none; font-size:20px; color: var(--muted); line-height:1; }
+  .modal-close:hover{ color: var(--ink); }
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:12px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color: var(--muted); margin-bottom:6px; font-family: var(--font-mono); }
+  .field input[type=text], .field input[type=number], .field input[type=date], .field select, .field textarea{
+    width:100%; padding:10px 12px; border:1px solid var(--border); border-radius: var(--radius-sm); background:#fff;
+  }
+  .field textarea{ min-height:70px; resize:vertical; }
+  .field-row{ display:flex; gap:12px; }
+  .field-row .field{ flex:1; }
+  .swatch-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .swatch{ width:28px; height:28px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
+  .swatch.selected{ border-color: var(--ink); box-shadow: 0 0 0 2px #fff inset; }
+  .swatch-custom{ padding:0; border:2px dashed var(--border); background: repeating-conic-gradient(#fff 0 25%, #f0efe9 0 50%) 0 0/10px 10px; }
+  .swatch-custom::-webkit-color-swatch-wrapper{ padding:2px; }
+  .swatch-custom::-webkit-color-swatch{ border:none; border-radius:50%; }
+  .swatch-custom::-moz-color-swatch{ border:none; border-radius:50%; }
+  .icon-grid{ display:flex; gap:8px; flex-wrap:wrap; }
+  .icon-pick{ width:38px; height:38px; border-radius: var(--radius-sm); border:1px solid var(--border); background:#fff; display:flex; align-items:center; justify-content:center; }
+  .icon-pick svg{ width:20px; height:20px; }
+  .icon-pick.selected{ border-color: var(--primary); background: rgba(44,74,82,0.08); }
+  .preview-box{ border:1px solid var(--border); border-radius: var(--radius-md); overflow:hidden; margin-top:6px; }
+  .preview-label{ font-family: var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color: var(--muted); padding:8px 14px; border-bottom:1px solid var(--border); background: rgba(0,0,0,0.015); }
+  .preview-body{ padding:20px; display:flex; justify-content:center; }
+  .add-row{ display:flex; gap:8px; margin-bottom:8px; }
+  .add-row input{ flex:1; padding:9px 10px; border:1px solid var(--border); border-radius: var(--radius-sm); }
+  .item-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+  .item-row{ display:flex; align-items:center; gap:8px; background: rgba(0,0,0,0.02); padding:6px 8px; border-radius: var(--radius-sm); }
+  .item-row .item-name{ flex:1; font-size:13px; }
+  .item-row select{ padding:4px 6px; border:1px solid var(--border); border-radius: var(--radius-sm); font-size:12px; }
+  .item-row .remove-item{ background:none; border:none; color: var(--muted); font-size:15px; }
+  .item-row .remove-item:hover{ color: var(--red); }
+  .checkbox-row{ display:flex; align-items:center; gap:8px; }
+  .checkbox-row input{ width:16px; height:16px; }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:20px; }
+  .status-pill{ font-family: var(--font-mono); font-size:10px; padding:2px 7px; border-radius:20px; text-transform:uppercase; letter-spacing:.03em; }
+  .status-pill.no_pedido{ background: rgba(155,155,147,0.18); color:#6b6b64; }
+  .status-pill.en_camino{ background: rgba(212,169,79,0.2); color:#8a6a1f; }
+  .status-pill.llego{ background: rgba(107,155,124,0.2); color:#3e6a4f; }
+
+  .day-detail-list{ display:flex; flex-direction:column; gap:12px; margin-bottom:16px; }
+  .plan-card{ border:1px solid var(--border); border-radius: var(--radius-sm); padding:12px 14px; }
+  .plan-card.done{ border-color: var(--green); background: rgba(107,155,124,0.06); }
+  .plan-card.done .plan-title{ text-decoration: line-through; color: var(--muted); }
+  .plan-done-tag{ display:inline-block; font-family: var(--font-mono); font-size:11px; font-weight:700; color: var(--green); margin-top:6px; }
+  .plan-card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px; }
+  .plan-cat{ font-family: var(--font-mono); font-size:11px; text-transform:uppercase; letter-spacing:.04em; padding:2px 8px; border-radius:20px; color:#fff; }
+  .plan-actions{ display:flex; gap:4px; }
+  .plan-meta{ font-size:12px; color: var(--muted); margin-bottom:8px; }
+  .plan-checklist{ list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:5px; }
+  .plan-checklist li{ display:flex; align-items:center; gap:8px; font-size:13px; }
+  .plan-title{ font-family: var(--font-display); font-size:15px; font-weight:700; margin-top:2px; }
+  .plan-notes{ font-size:13px; margin-top:8px; white-space:pre-wrap; }
+
+  footer.app-footer{ text-align:center; color: var(--muted); font-size:12px; margin-top:40px; }
+
+  .undo-toast{ position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background: var(--ink); color:#fff; padding:12px 16px 12px 20px; border-radius: var(--radius-sm); box-shadow: 0 12px 32px rgba(0,0,0,0.28); display:flex; align-items:center; gap:16px; font-size:13px; z-index:300; max-width:90vw; }
+  .undo-toast-btn{ background: rgba(255,255,255,0.15); color:#fff; border:1px solid rgba(255,255,255,0.35); border-radius: var(--radius-sm); padding:6px 14px; font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; }
+  .undo-toast-btn:hover{ background: rgba(255,255,255,0.28); }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* =========================================================
+   DATA LAYER
+   ========================================================= */
+const STORAGE_KEY = 'mi_agenda_app_v1';
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){ console.warn('No se pudo leer el almacenamiento local', e); }
+  return { userName: null, agendas: [] };
+}
+function saveData(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+  catch(e){ console.warn('No se pudo guardar', e); }
+  if(fileHandle){ writeToHandle(); }
+}
+
+let data = loadData();
+let ui = { view:'main', agendaId:null, calYear:null, calMonth:null, tempName:'' };
+
+/* ---------- Archivo vinculado en disco (File System Access API) ---------- */
+const FS_SUPPORTED = 'showOpenFilePicker' in window && 'showSaveFilePicker' in window;
+let fileHandle = null;
+let fileStatus = 'none'; // 'none' | 'linked' | 'needs-permission'
+
+function openHandleDB(){
+  return new Promise((resolve, reject)=>{
+    const req = indexedDB.open('mi_agenda_handles', 1);
+    req.onupgradeneeded = () => { req.result.createObjectStore('handles'); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function storeHandle(handle){
+  try{
+    const db = await openHandleDB();
+    await new Promise((res,rej)=>{
+      const tx = db.transaction('handles','readwrite');
+      tx.objectStore('handles').put(handle, 'lastFile');
+      tx.oncomplete = res; tx.onerror = ()=>rej(tx.error);
+    });
+  }catch(e){ console.warn('No se pudo recordar el archivo', e); }
+}
+async function getStoredHandle(){
+  try{
+    const db = await openHandleDB();
+    return await new Promise((res,rej)=>{
+      const tx = db.transaction('handles','readonly');
+      const req = tx.objectStore('handles').get('lastFile');
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => rej(req.error);
+    });
+  }catch(e){ return null; }
+}
+let writeQueue = Promise.resolve();
+let fileWriteFailed = false;
+async function writeToHandle(){
+  if(!fileHandle) return;
+  writeQueue = writeQueue.then(async ()=>{
+    try{
+      const writable = await fileHandle.createWritable();
+      await writable.write(JSON.stringify(data, null, 2));
+      await writable.close();
+      if(fileWriteFailed){ fileWriteFailed = false; render(); }
+    }catch(e){
+      console.warn('No se pudo escribir el archivo vinculado', e);
+      if(!fileWriteFailed){ fileWriteFailed = true; render(); }
+    }
+  });
+  return writeQueue;
+}
+async function pickAndOpenFile(){
+  try{
+    const [handle] = await window.showOpenFilePicker({
+      types: [{ description:'Archivo de Mi Agenda', accept: {'application/json': ['.json']} }]
+    });
+    const file = await handle.getFile();
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    if(!parsed || !Array.isArray(parsed.agendas)) throw new Error('formato inv&aacute;lido');
+    if(!confirm(`Esto reemplazará los datos actuales por los del archivo "${handle.name}". ¿Continuar?`)) return;
+    data = parsed;
+    fileHandle = handle;
+    fileStatus = 'linked';
+    await storeHandle(handle);
+    saveData();
+    render();
+  }catch(e){
+    if(e && e.name==='AbortError') return;
+    alert('No se pudo abrir ese archivo. Verifica que sea un JSON exportado desde Mi Agenda.');
+  }
+}
+async function pickAndCreateFile(){
+  try{
+    const handle = await window.showSaveFilePicker({
+      suggestedName: 'mi-agenda.json',
+      types: [{ description:'Archivo de Mi Agenda', accept: {'application/json': ['.json']} }]
+    });
+    fileHandle = handle;
+    fileStatus = 'linked';
+    await storeHandle(handle);
+    await writeToHandle();
+    render();
+  }catch(e){
+    if(e && e.name==='AbortError') return;
+    alert('No se pudo crear el archivo.');
+  }
+}
+async function reconnectFile(){
+  if(!fileHandle) return;
+  try{
+    const perm = await fileHandle.requestPermission({ mode:'readwrite' });
+    if(perm === 'granted'){
+      const file = await fileHandle.getFile();
+      const text = await file.text();
+      if(text.trim()){
+        const parsed = JSON.parse(text);
+        if(parsed && Array.isArray(parsed.agendas)) data = parsed;
+      }
+      fileStatus = 'linked';
+      render();
+    }
+  }catch(e){ console.warn('No se pudo reconectar el archivo', e); }
+}
+async function tryReconnectOnLoad(){
+  if(!FS_SUPPORTED) return;
+  const handle = await getStoredHandle();
+  if(!handle) return;
+  try{
+    const perm = await handle.queryPermission({ mode:'readwrite' });
+    fileHandle = handle;
+    if(perm === 'granted'){
+      const file = await handle.getFile();
+      const text = await file.text();
+      if(text.trim()){
+        const parsed = JSON.parse(text);
+        if(parsed && Array.isArray(parsed.agendas)) data = parsed;
+      }
+      fileStatus = 'linked';
+    } else {
+      fileStatus = 'needs-permission';
+    }
+    render();
+  }catch(e){ fileHandle = null; fileStatus = 'none'; }
+}
+
+function uid(prefix){ return prefix + '_' + Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-4); }
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const DAY_NAMES = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const CATEGORIES = ['Pedido Materiales','Realización Trabajo','Otros'];
+const CATEGORY_COLORS = { 'Pedido Materiales':'#C9A876', 'Realización Trabajo':'#2C4A52', 'Otros':'#7C9885' };
+const CATEGORY_SHORT = { 'Pedido Materiales':'Materiales', 'Realización Trabajo':'Trabajo', 'Otros':'Otros' };
+const PALETTE = ['#2C4A52','#3E6570','#6E8CA0','#4A5C7A','#7C9885','#8D9B6A','#A9B48C','#C9A876','#A98B7C','#B9785C','#8A7CA8','#6B6F76','#8B5E4A','#9C9C94','#6B5A47','#B8A15C','#5C7A6E','#7A5C52'];
+const ICON_COLORS = ['#FFFFFF','#24302F','#2C4A52','#7C9885','#C9A876','#6E8CA0','#8A7CA8','#B9785C','#8B5E4A','#9C9C94','#B8A15C','#5C7A6E'];
+
+function escapeHtml(str){
+  return String(str==null?'':str).replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+}
+function formatHorario(p){
+  if(p.horaInicio || p.horaFin) return `${p.horaInicio||'--:--'} a ${p.horaFin||'--:--'}`;
+  return p.horario || '';
+}
+function monthLabel(m){ return MONTHS[m] || ''; }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function toDateStr(y,m,d){ return `${y}-${pad2(m+1)}-${pad2(d)}`; }
+function dateKey(dateObj){ return toDateStr(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate()); }
+function parseDateStr(s){ if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); }
+function todayObj(){ const t=new Date(); t.setHours(0,0,0,0); return t; }
+function daysBetween(a,b){ return Math.round((b-a)/86400000); }
+
+function getAgenda(id){ return data.agendas.find(a=>a.id===id); }
+
+function planningOccursOn(p, dObj){
+  const from = parseDateStr(p.desde);
+  const to = parseDateStr(p.hasta || p.desde);
+  return dObj >= from && dObj <= to;
+}
+
+function endMomentOf(p){
+  const to = parseDateStr(p.hasta || p.desde);
+  if(p.horaFin){
+    const [h,m] = p.horaFin.split(':').map(Number);
+    if(!isNaN(h)) return new Date(to.getFullYear(), to.getMonth(), to.getDate(), h, m||0, 0);
+  } else if(p.horario){
+    // Compatibilidad con planificaciones antiguas que guardaron el horario como texto libre
+    const matches = [...p.horario.matchAll(/(\d{1,2}):(\d{2})/g)];
+    if(matches.length){
+      const last = matches[matches.length-1];
+      const h = Number(last[1]), m = Number(last[2]);
+      if(!isNaN(h) && !isNaN(m)) return new Date(to.getFullYear(), to.getMonth(), to.getDate(), h, m, 0);
+    }
+  }
+  return new Date(to.getFullYear(), to.getMonth(), to.getDate(), 23, 59, 59);
+}
+
+function urgencyOf(p){
+  if(endMomentOf(p).getTime() < Date.now()) return 'gray';
+  const today = todayObj();
+  const from = parseDateStr(p.desde);
+  const diff = daysBetween(today, from);
+  if(diff <= 1) return 'red';
+  if(diff <= 4) return 'amber';
+  return 'green';
+}
+
+function reminderSubText(p, urgency, diff){
+  if(urgency==='gray') return 'Se venció y sigue pendiente';
+  if(diff < 0) return 'En curso';
+  if(diff === 0) return 'Es hoy';
+  if(diff === 1) return 'Es mañana';
+  return `Faltan ${diff} días`;
+}
+
+function countUpcoming(agenda){
+  const today = todayObj();
+  return agenda.plannings.filter(p=>{
+    if(p.completado) return false;
+    const to = parseDateStr(p.hasta || p.desde);
+    return to >= today;
+  }).length;
+}
+
+function collectImportant(){
+  const out = [];
+  data.agendas.forEach(a=>{
+    a.plannings.forEach(p=>{
+      if(!p.importante || p.completado) return;
+      const to = parseDateStr(p.hasta || p.desde);
+      const urgency = urgencyOf(p);
+      out.push({ agendaId:a.id, agendaName:a.name, planning:p, urgency, diff: daysBetween(todayObj(), parseDateStr(p.desde)), pastDue: to < todayObj() });
+    });
+  });
+  out.sort((x,y)=>x.diff - y.diff);
+  return out.slice(0, 8);
+}
+
+function collectToday(){
+  const today = todayObj();
+  let hadAny = false;
+  const out = [];
+  data.agendas.forEach(a=>{
+    a.plannings.forEach(p=>{
+      if(!planningOccursOn(p, today)) return;
+      hadAny = true;
+      if(p.completado) return;
+      out.push({ agendaId:a.id, agendaName:a.name, planning:p });
+    });
+  });
+  out.sort((x,y)=>{
+    const hx = x.planning.horaInicio || '99:99';
+    const hy = y.planning.horaInicio || '99:99';
+    return hx.localeCompare(hy);
+  });
+  return { items: out, hadAny };
+}
+
+function todayItemHtml(i){
+  const p = i.planning;
+  const urgency = urgencyOf(p);
+  return `<div class="reminder-item u-${urgency}" data-agenda="${i.agendaId}" data-date="${dateKey(todayObj())}">
+      <p class="reminder-title">${escapeHtml(p.titulo || p.categoria)}</p>
+      <p class="reminder-sub">${escapeHtml(i.agendaName)}${formatHorario(p) ? ' &middot; '+escapeHtml(formatHorario(p)) : ''}</p>
+    </div>`;
+}
+
+function searchPlannings(query){
+  const q = query.trim().toLowerCase();
+  if(!q) return [];
+  const out = [];
+  data.agendas.forEach(a=>{
+    a.plannings.forEach(p=>{
+      const haystack = [p.titulo, p.responsable, p.ejecutor, p.notas, p.categoria, a.name]
+        .filter(Boolean).join(' ').toLowerCase();
+      if(haystack.includes(q)) out.push({ agendaId:a.id, agendaName:a.name, planning:p });
+    });
+  });
+  out.sort((x,y)=>(x.planning.desde||'').localeCompare(y.planning.desde||''));
+  return out.slice(0, 30);
+}
+
+function searchResultHtml(i){
+  const p = i.planning;
+  const color = CATEGORY_COLORS[p.categoria] || '#999';
+  const details = [
+    i.agendaName,
+    p.desde,
+    formatHorario(p),
+    p.responsable ? 'Responsable: '+p.responsable : '',
+    p.ejecutor ? 'Ejecutor: '+p.ejecutor : ''
+  ].filter(Boolean).map(escapeHtml).join(' &middot; ');
+  return `<div class="search-result" data-agenda="${i.agendaId}" data-date="${p.desde}">
+      <span class="plan-cat" style="background:${color}">${escapeHtml(p.categoria)}</span>
+      <div class="search-result-body">
+        <p class="reminder-title">${escapeHtml(p.titulo || p.categoria)}${p.completado ? ' &#10003;' : ''}</p>
+        <p class="reminder-sub">${details}</p>
+      </div>
+    </div>`;
+}
+
+/* =========================================================
+   ICONS  (stroke-based, use currentColor)
+   ========================================================= */
+const ICONS = {
+  star: '<path d="M12 3l2.6 5.8 6.2.6-4.7 4.2 1.4 6.2L12 16.9 6.5 19.8l1.4-6.2-4.7-4.2 6.2-.6L12 3z" stroke-linejoin="round"/>',
+  house: '<path d="M4 11.5L12 4l8 7.5" /><path d="M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9"/><path d="M10 20v-6h4v6"/>',
+  truck: '<rect x="2" y="8" width="12" height="8" rx="1"/><path d="M14 11h4l3 3v2h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/>',
+  hammer: '<path d="M14.5 5.5l4 4-2 2-4-4z"/><path d="M13 8l-8.5 8.5a1.5 1.5 0 0 0 2 2L15 10"/>',
+  clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3" rx="1"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/>',
+  box: '<path d="M3 7.5l9-4 9 4-9 4-9-4z"/><path d="M3 7.5V16l9 4 9-4V7.5"/><path d="M12 11.5V20"/>',
+  helmet: '<path d="M4 16.5C4 10.7 7.6 6 12 6s8 4.7 8 10.5"/><path d="M2.5 16.5h19" stroke-linecap="round"/><path d="M12 6V3.5"/>',
+  wrench: '<path d="M14.7 6.3a4 4 0 1 0-5.66 5.66L3.5 17.5V20.5h3l5.46-5.46a4 4 0 0 0 5.66-5.66l-2.83 2.83-2.12-2.12z" stroke-linejoin="round"/>',
+  ruler: '<rect x="2.5" y="9" width="19" height="6" rx="1"/><path d="M6.5 9v2.5M10.5 9v3.5M14.5 9v2.5M18.5 9v3.5"/>',
+  crane: '<path d="M5 21V5l6-2.5V21"/><path d="M11 5h8l-2.5 2.5"/><path d="M16.5 7.5V17"/><path d="M3 21h18"/>',
+  shovel: '<path d="M12 2v12.5"/><path d="M7.5 14.5h9l-1.7 4.6a3 3 0 0 1-5.6 0z" stroke-linejoin="round"/>',
+  cone: '<path d="M12 3l5.5 16h-11z" stroke-linejoin="round"/><path d="M8.7 13.5h6.6M6.5 19h11"/>',
+  brick: '<rect x="2" y="4.5" width="9" height="4.5"/><rect x="13" y="4.5" width="9" height="4.5"/><rect x="6.5" y="9.5" width="9" height="4.5"/><rect x="2" y="14.5" width="9" height="4.5"/><rect x="13" y="14.5" width="9" height="4.5"/>',
+  ladder: '<path d="M6.5 2v20"/><path d="M17.5 2v20"/><path d="M6.5 6.5h11M6.5 11h11M6.5 15.5h11"/>'
+};
+function iconSvg(key, color){
+  const path = ICONS[key] || ICONS.star;
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="${color||'#fff'}" stroke-width="1.6" stroke-linecap="round">${path}</svg>`;
+}
+
+/* =========================================================
+   RENDER ROOT
+   ========================================================= */
+const root = document.getElementById('app');
+
+function render(){
+  root.innerHTML = '';
+  if(!data.userName){ renderOnboardingName(); return; }
+  if(ui.view === 'agenda' && ui.agendaId && getAgenda(ui.agendaId)){ renderAgendaDetail(); }
+  else { ui.view = 'main'; renderMain(); }
+}
+
+/* =========================================================
+   ONBOARDING
+   ========================================================= */
+function renderOnboardingName(prefill){
+  root.innerHTML = `
+    <div class="onboard-screen">
+      <div class="onboard-card">
+        <div class="onboard-mark">&#9998;</div>
+        <p class="eyebrow">MI AGENDA</p>
+        <h1>&iquest;C&oacute;mo te llamas?</h1>
+        <input id="nameInput" type="text" placeholder="Escribe tu nombre" value="${escapeHtml(prefill||'')}" />
+        <button id="nameNext" class="btn btn-primary">Continuar</button>
+      </div>
+    </div>`;
+  const input = document.getElementById('nameInput');
+  const btn = document.getElementById('nameNext');
+  input.focus();
+  const go = ()=>{
+    const val = input.value.trim();
+    if(!val){ input.focus(); return; }
+    ui.tempName = val;
+    renderOnboardingConfirm();
+  };
+  btn.addEventListener('click', go);
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter') go(); });
+}
+
+function renderOnboardingConfirm(){
+  root.innerHTML = `
+    <div class="onboard-screen">
+      <div class="onboard-card">
+        <p class="eyebrow">CONFIRMA TU NOMBRE</p>
+        <h1>&iquest;Tu nombre es<br>&ldquo;${escapeHtml(ui.tempName)}&rdquo;?</h1>
+        <div class="onboard-actions">
+          <button id="confirmYes" class="btn btn-primary">S&iacute;, es correcto</button>
+          <button id="confirmNo" class="btn btn-ghost">No, corregir</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('confirmYes').addEventListener('click', ()=>{
+    data.userName = ui.tempName;
+    saveData();
+    render();
+  });
+  document.getElementById('confirmNo').addEventListener('click', ()=>renderOnboardingName(ui.tempName));
+}
+
+/* =========================================================
+   MAIN MENU
+   ========================================================= */
+function renderMain(){
+  const important = collectImportant();
+  const today = collectToday();
+  root.innerHTML = `
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MIS AGENDAS</p>
+          <h1>Hola, ${escapeHtml(data.userName)} <button id="editNameBtn" class="icon-btn" title="Cambiar nombre">&#9998;</button></h1>
+        </div>
+        <div class="topbar-actions">
+          ${fileControlsHtml()}
+          <button id="exportBtn" class="btn btn-ghost btn-sm">Exportar respaldo</button>
+          <button id="importBtn" class="btn btn-ghost btn-sm">Importar respaldo</button>
+          <input type="file" id="importFile" accept="application/json" style="display:none" />
+        </div>
+      </header>
+      ${fileWriteFailed ? `
+        <div class="reconnect-banner error-banner">
+          <span>&#9888; No se pudo guardar el &uacute;ltimo cambio en <strong>${escapeHtml(fileHandle?fileHandle.name:'tu archivo')}</strong>. &iquest;Sigue conectado el pendrive/carpeta? Tus cambios quedan igual guardados en este navegador mientras tanto.</span>
+        </div>` : ''}
+      ${fileStatus==='needs-permission' ? `
+        <div class="reconnect-banner">
+          <span>Tu agenda estaba vinculada al archivo <strong>${escapeHtml(fileHandle.name)}</strong>. Reconecta para seguir guard&aacute;ndola ah&iacute;.</span>
+          <button id="reconnectBtn" class="btn btn-primary btn-sm">Reconectar</button>
+        </div>` : ''}
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar por t&iacute;tulo, responsable o ejecutor&hellip;" autocomplete="off" />
+        <div id="searchResults" class="search-results"></div>
+      </div>
+      ${(data.agendas.length===0 && fileStatus!=='linked') ? `
+        <div class="reconnect-banner">
+          <span>&#128172; &iquest;Te compartieron una agenda? ${FS_SUPPORTED ? 'Usa &ldquo;Abrir archivo&rdquo; arriba' : 'Usa &ldquo;Importar respaldo&rdquo; arriba'} para cargar el archivo que te enviaron, en vez de crear una nueva desde cero.</span>
+        </div>` : ''}
+      <div class="main-grid">
+        <section>
+          <div class="agenda-grid">
+            ${data.agendas.map(a=>agendaCardHtml(a)).join('')}
+            <button class="agenda-card agenda-card-new" id="newAgendaBtn">
+              <span class="plus">+</span><span>Nueva Agenda</span>
+            </button>
+          </div>
+        </section>
+        <aside class="side-panels">
+          <div class="important-panel">
+            <h2>Hoy</h2>
+            <div class="important-list">
+              ${today.items.length ? today.items.map(i=>todayItemHtml(i)).join('') : `<p class="empty-note">${today.hadAny ? 'Ya completaste todo lo de hoy. &#10003;' : 'No tienes nada planificado para hoy.'}</p>`}
+            </div>
+          </div>
+          <div class="important-panel">
+            <h2>Importante</h2>
+            <div class="important-list">
+              ${important.length ? important.map(i=>importantItemHtml(i)).join('') : '<p class="empty-note">No tienes pendientes importantes marcados por ahora.</p>'}
+            </div>
+          </div>
+        </aside>
+      </div>
+      <footer class="app-footer">${fileStatus==='linked' ? `Tus datos se guardan autom&aacute;ticamente en <strong>${escapeHtml(fileHandle.name)}</strong>.` : 'Los datos se guardan en este navegador y en este computador. Vincula un archivo o usa &ldquo;Exportar respaldo&rdquo; para llevarlos a otro equipo.'}</footer>
+    </div>`;
+
+  document.getElementById('editNameBtn').addEventListener('click', openEditNameModal);
+  document.getElementById('newAgendaBtn').addEventListener('click', ()=>openNewAgendaModal());
+  document.getElementById('exportBtn').addEventListener('click', exportBackup);
+  const importFile = document.getElementById('importFile');
+  document.getElementById('importBtn').addEventListener('click', ()=>importFile.click());
+  importFile.addEventListener('change', handleImportFile);
+  if(FS_SUPPORTED){
+    const openBtn = document.getElementById('openFileBtn');
+    const newBtn = document.getElementById('newFileBtn');
+    const reconnectBtn = document.getElementById('reconnectBtn');
+    if(openBtn) openBtn.addEventListener('click', pickAndOpenFile);
+    if(newBtn) newBtn.addEventListener('click', pickAndCreateFile);
+    if(reconnectBtn) reconnectBtn.addEventListener('click', reconnectFile);
+  }
+
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+  function bindResultClicks(){
+    searchResults.querySelectorAll('.search-result[data-agenda]').forEach(item=>{
+      item.addEventListener('click', ()=>{
+        ui.view='agenda'; ui.agendaId = item.dataset.agenda;
+        const d = parseDateStr(item.dataset.date);
+        ui.calYear = d.getFullYear(); ui.calMonth = d.getMonth();
+        render();
+        openDayDetailModal(item.dataset.agenda, item.dataset.date);
+      });
+    });
+  }
+  searchInput.addEventListener('input', ()=>{
+    const q = searchInput.value;
+    if(!q.trim()){ searchResults.classList.remove('open'); searchResults.innerHTML=''; return; }
+    const results = searchPlannings(q);
+    searchResults.classList.add('open');
+    searchResults.innerHTML = results.length
+      ? results.map(searchResultHtml).join('')
+      : `<p class="empty-note" style="padding:14px;">Sin resultados para &ldquo;${escapeHtml(q)}&rdquo;.</p>`;
+    bindResultClicks();
+  });
+
+  root.querySelectorAll('.agenda-card[data-id]').forEach(card=>{
+    card.addEventListener('click', ()=>{
+      ui.view='agenda'; ui.agendaId = card.dataset.id;
+      const a = getAgenda(ui.agendaId);
+      const now = new Date();
+      ui.calYear = a.yearFrom || now.getFullYear();
+      ui.calMonth = (a.monthFrom!=null) ? a.monthFrom : now.getMonth();
+      render();
+    });
+  });
+  root.querySelectorAll('.reminder-item[data-agenda]').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      ui.view='agenda'; ui.agendaId = item.dataset.agenda;
+      const d = parseDateStr(item.dataset.date);
+      ui.calYear = d.getFullYear(); ui.calMonth = d.getMonth();
+      render();
+      openDayDetailModal(item.dataset.agenda, item.dataset.date);
+    });
+  });
+}
+
+function agendaCardHtml(a){
+  const pending = countUpcoming(a);
+  return `<button class="agenda-card" data-id="${a.id}" style="--card-color:${a.coverColor}">
+      <span class="agenda-icon" style="background:${a.coverColor}22; border-radius:8px;">${iconSvg(a.icon, a.iconColor)}</span>
+      <span class="agenda-name">${escapeHtml(a.name)}</span>
+      <span class="agenda-meta">${monthLabel(a.monthFrom)} ${a.yearFrom} &mdash; ${monthLabel(a.monthTo)} ${a.yearTo}</span>
+      ${pending ? `<span class="agenda-badge">${pending} pendiente${pending>1?'s':''}</span>` : ''}
+    </button>`;
+}
+
+function importantItemHtml(i){
+  const p = i.planning;
+  const subText = reminderSubText(p, i.urgency, i.diff);
+  return `<div class="reminder-item u-${i.urgency}" data-agenda="${i.agendaId}" data-date="${p.desde}">
+      <p class="reminder-title">En ${escapeHtml(i.agendaName)}: ${escapeHtml(p.titulo || p.categoria)}</p>
+      <p class="reminder-sub">${subText}${formatHorario(p) ? ' &middot; '+escapeHtml(formatHorario(p)) : ''}</p>
+    </div>`;
+}
+
+function fileControlsHtml(){
+  if(!FS_SUPPORTED) return '';
+  if(fileStatus==='linked'){
+    return `<span class="file-chip">&#128196; ${escapeHtml(fileHandle.name)}</span>
+      <button id="openFileBtn" class="btn btn-ghost btn-sm">Cambiar archivo</button>`;
+  }
+  return `<button id="openFileBtn" class="btn btn-ghost btn-sm">Abrir archivo</button>
+    <button id="newFileBtn" class="btn btn-ghost btn-sm">Guardar como archivo</button>`;
+}
+
+/* ---- Export / Import ---- */
+function exportBackup(){
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const stamp = new Date().toISOString().slice(0,10);
+  a.href = url; a.download = `mi-agenda-respaldo-${stamp}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+}
+function handleImportFile(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const parsed = JSON.parse(reader.result);
+      if(!parsed || !Array.isArray(parsed.agendas)) throw new Error('formato inv&aacute;lido');
+      if(confirm('Esto reemplazará los datos actuales de este computador por los del respaldo. ¿Continuar?')){
+        data = parsed;
+        saveData();
+        render();
+      }
+    }catch(err){
+      alert('No se pudo leer el archivo de respaldo. Verifica que sea un JSON exportado desde Mi Agenda.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+/* =========================================================
+   MODAL HELPERS
+   ========================================================= */
+function openModal(html){
+  closeModal();
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.id = 'modalOverlay';
+  overlay.innerHTML = `<div class="modal">${html}</div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e=>{ if(e.target===overlay) closeModal(); });
+  document.addEventListener('keydown', escListener);
+  const closeBtn = overlay.querySelector('.modal-close');
+  if(closeBtn) closeBtn.addEventListener('click', closeModal);
+  return overlay;
+}
+function closeModal(){
+  const el = document.getElementById('modalOverlay');
+  if(el) el.remove();
+  document.removeEventListener('keydown', escListener);
+}
+function escListener(e){ if(e.key==='Escape') closeModal(); }
+
+let undoTimeoutId = null;
+function showUndoToast(message, onUndo){
+  const existing = document.getElementById('undoToast');
+  if(existing) existing.remove();
+  if(undoTimeoutId) clearTimeout(undoTimeoutId);
+  const toast = document.createElement('div');
+  toast.id = 'undoToast';
+  toast.className = 'undo-toast';
+  toast.innerHTML = `<span>${escapeHtml(message)}</span><button id="undoBtn" class="undo-toast-btn">Deshacer</button>`;
+  document.body.appendChild(toast);
+  undoTimeoutId = setTimeout(()=>{ toast.remove(); }, 7000);
+  toast.querySelector('#undoBtn').addEventListener('click', ()=>{
+    clearTimeout(undoTimeoutId);
+    toast.remove();
+    onUndo();
+  });
+}
+
+/* ---- Edit name modal ---- */
+function openEditNameModal(){
+  const overlay = openModal(`
+    <button class="modal-close">&times;</button>
+    <h2>Cambiar nombre</h2>
+    <div class="field">
+      <label>Nombre</label>
+      <input id="editNameInput" type="text" value="${escapeHtml(data.userName)}" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelEditName">Cancelar</button>
+      <button class="btn btn-primary" id="saveEditName">Guardar</button>
+    </div>`);
+  overlay.querySelector('#cancelEditName').addEventListener('click', closeModal);
+  overlay.querySelector('#saveEditName').addEventListener('click', ()=>{
+    const val = overlay.querySelector('#editNameInput').value.trim();
+    if(!val) return;
+    data.userName = val; saveData(); closeModal(); render();
+  });
+}
+
+/* =========================================================
+   NEW AGENDA MODAL
+   ========================================================= */
+function openNewAgendaModal(existingAgenda){
+  const isEdit = !!existingAgenda;
+  const now = new Date();
+  const state = {
+    color: isEdit ? existingAgenda.coverColor : PALETTE[0],
+    icon: isEdit ? existingAgenda.icon : 'star',
+    iconColor: isEdit ? existingAgenda.iconColor : ICON_COLORS[0]
+  };
+  const overlay = openModal(`
+    <button class="modal-close">&times;</button>
+    <h2>${isEdit ? 'Editar agenda' : 'Nueva agenda'}</h2>
+    <div class="field">
+      <label>Nombre de la agenda</label>
+      <input id="agendaName" type="text" placeholder="Ej: Obra Los Alerces" value="${isEdit?escapeHtml(existingAgenda.name):''}" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Desde (mes)</label>
+        <select id="agendaMonthFrom">${MONTHS.map((m,i)=>`<option value="${i}" ${i===(isEdit?existingAgenda.monthFrom:now.getMonth())?'selected':''}>${m}</option>`).join('')}</select>
+      </div>
+      <div class="field">
+        <label>A&ntilde;o</label>
+        <input id="agendaYearFrom" type="number" value="${isEdit?existingAgenda.yearFrom:now.getFullYear()}" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Hasta (mes)</label>
+        <select id="agendaMonthTo">${MONTHS.map((m,i)=>`<option value="${i}" ${i===(isEdit?existingAgenda.monthTo:11)?'selected':''}>${m}</option>`).join('')}</select>
+      </div>
+      <div class="field">
+        <label>A&ntilde;o</label>
+        <input id="agendaYearTo" type="number" value="${isEdit?existingAgenda.yearTo:now.getFullYear()}" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Color de portada</label>
+      <div class="swatch-row" id="colorSwatches"></div>
+    </div>
+    <div class="field">
+      <label>Icono de portada</label>
+      <div class="icon-grid" id="iconGrid"></div>
+    </div>
+    <div class="field">
+      <label>Color del icono</label>
+      <div class="swatch-row" id="iconColorSwatches"></div>
+    </div>
+    <div class="field">
+      <label>Vista previa</label>
+      <div class="preview-box">
+        <p class="preview-label">Vista previa</p>
+        <div class="preview-body" id="previewBody"></div>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelAgenda">Cancelar</button>
+      <button class="btn btn-primary" id="createAgenda">${isEdit?'Guardar cambios':'Crear agenda'}</button>
+    </div>`);
+
+  function renderSwatches(containerId, colors, current, onPick){
+    const el = overlay.querySelector('#'+containerId);
+    const isCustom = !colors.includes(current);
+    el.innerHTML = colors.map(c=>`<span class="swatch ${c===current?'selected':''}" data-c="${c}" style="background:${c}"></span>`).join('')
+      + `<input type="color" class="swatch swatch-custom ${isCustom?'selected':''}" value="${current}" title="Elegir otro color" />`;
+    el.querySelectorAll('.swatch[data-c]').forEach(sw=>sw.addEventListener('click', ()=>{ onPick(sw.dataset.c); }));
+    el.querySelector('.swatch-custom').addEventListener('change', e=>{ onPick(e.target.value); });
+  }
+  function renderIconGrid(){
+    const el = overlay.querySelector('#iconGrid');
+    el.innerHTML = Object.keys(ICONS).map(key=>`<button type="button" class="icon-pick ${key===state.icon?'selected':''}" data-icon="${key}">${iconSvg(key, key===state.icon?state.iconColor:'#24302F')}</button>`).join('');
+    el.querySelectorAll('.icon-pick').forEach(btn=>btn.addEventListener('click', ()=>{ state.icon = btn.dataset.icon; refreshAll(); }));
+  }
+  function renderPreview(){
+    const name = overlay.querySelector('#agendaName').value.trim() || 'Nombre de la agenda';
+    overlay.querySelector('#previewBody').innerHTML = agendaCardHtml({
+      id:'preview', name, coverColor: state.color, icon: state.icon, iconColor: state.iconColor,
+      yearFrom: overlay.querySelector('#agendaYearFrom').value, monthFrom: Number(overlay.querySelector('#agendaMonthFrom').value),
+      yearTo: overlay.querySelector('#agendaYearTo').value, monthTo: Number(overlay.querySelector('#agendaMonthTo').value),
+      plannings: []
+    });
+    overlay.querySelector('#previewBody').querySelector('.agenda-card').style.pointerEvents = 'none';
+  }
+  function refreshAll(){
+    renderSwatches('colorSwatches', PALETTE, state.color, c=>{ state.color=c; refreshAll(); });
+    renderSwatches('iconColorSwatches', ICON_COLORS, state.iconColor, c=>{ state.iconColor=c; refreshAll(); });
+    renderIconGrid();
+    renderPreview();
+  }
+  refreshAll();
+  overlay.querySelector('#agendaName').addEventListener('input', renderPreview);
+  overlay.querySelector('#agendaYearFrom').addEventListener('input', renderPreview);
+  overlay.querySelector('#agendaYearTo').addEventListener('input', renderPreview);
+  overlay.querySelector('#agendaMonthFrom').addEventListener('change', renderPreview);
+  overlay.querySelector('#agendaMonthTo').addEventListener('change', renderPreview);
+
+  overlay.querySelector('#cancelAgenda').addEventListener('click', closeModal);
+  overlay.querySelector('#createAgenda').addEventListener('click', ()=>{
+    const name = overlay.querySelector('#agendaName').value.trim();
+    if(!name){ overlay.querySelector('#agendaName').focus(); return; }
+    const yearFrom = Number(overlay.querySelector('#agendaYearFrom').value) || now.getFullYear();
+    const yearTo = Number(overlay.querySelector('#agendaYearTo').value) || yearFrom;
+    const monthFrom = Number(overlay.querySelector('#agendaMonthFrom').value);
+    const monthTo = Number(overlay.querySelector('#agendaMonthTo').value);
+    if(yearTo < yearFrom || (yearTo===yearFrom && monthTo < monthFrom)){
+      alert('La fecha "Hasta" no puede ser anterior a la fecha "Desde". Revisa los meses y años elegidos.');
+      return;
+    }
+    if(isEdit){
+      existingAgenda.name = name;
+      existingAgenda.yearFrom = yearFrom; existingAgenda.monthFrom = monthFrom;
+      existingAgenda.yearTo = yearTo; existingAgenda.monthTo = monthTo;
+      existingAgenda.coverColor = state.color; existingAgenda.icon = state.icon; existingAgenda.iconColor = state.iconColor;
+      saveData();
+      closeModal();
+      ui.view='agenda'; ui.agendaId = existingAgenda.id;
+      render();
+      return;
+    }
+    const agenda = {
+      id: uid('agenda'), name, yearFrom, monthFrom, yearTo, monthTo,
+      coverColor: state.color, icon: state.icon, iconColor: state.iconColor, plannings: []
+    };
+    data.agendas.push(agenda);
+    saveData();
+    closeModal();
+    ui.view='agenda'; ui.agendaId = agenda.id; ui.calYear = yearFrom; ui.calMonth = monthFrom;
+    render();
+  });
+}
+
+/* =========================================================
+   AGENDA DETAIL
+   ========================================================= */
+function getMonthMatrix(year, month){
+  const firstDay = new Date(year, month, 1);
+  const startWeekday = (firstDay.getDay()+6)%7;
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const daysInPrevMonth = new Date(year, month, 0).getDate();
+  const weeks = [];
+  let counter = 1 - startWeekday;
+  for(let w=0; w<6; w++){
+    const week = [];
+    for(let d=0; d<7; d++){
+      let dObj, inMonth;
+      if(counter < 1){ dObj = new Date(year, month-1, daysInPrevMonth+counter); inMonth=false; }
+      else if(counter > daysInMonth){ dObj = new Date(year, month+1, counter-daysInMonth); inMonth=false; }
+      else { dObj = new Date(year, month, counter); inMonth=true; }
+      week.push({ date: dObj, inMonth });
+      counter++;
+    }
+    weeks.push(week);
+    if(counter > daysInMonth + 1 && w>=3) break;
+  }
+  return weeks;
+}
+
+function renderAgendaDetail(){
+  const agenda = getAgenda(ui.agendaId);
+  const weeks = getMonthMatrix(ui.calYear, ui.calMonth);
+  const todayKey = dateKey(todayObj());
+  const reminders = agenda.plannings.filter(p=>!p.completado).sort((a,b)=>{
+    const da = daysBetween(todayObj(), parseDateStr(a.desde));
+    const db = daysBetween(todayObj(), parseDateStr(b.desde));
+    return da-db;
+  }).slice(0,10);
+
+  root.innerHTML = `
+    <div class="app-shell">
+      <div class="agenda-header">
+        <div>
+          <p class="eyebrow">AGENDA</p>
+          <h1>${escapeHtml(agenda.name)}</h1>
+        </div>
+        <div class="agenda-header-actions">
+          <button class="btn btn-ghost" id="backBtn">Mis Agendas</button>
+        </div>
+      </div>
+      <div class="agenda-sub-actions">
+        <button id="newAgendaLink">+ Nueva agenda</button>
+        <button id="editAgendaLink">Editar esta agenda</button>
+        <button id="deleteAgendaLink">Eliminar esta agenda</button>
+      </div>
+      ${fileWriteFailed ? `
+        <div class="reconnect-banner error-banner">
+          <span>&#9888; No se pudo guardar el &uacute;ltimo cambio en <strong>${escapeHtml(fileHandle?fileHandle.name:'tu archivo')}</strong>. &iquest;Sigue conectado el pendrive/carpeta?</span>
+        </div>` : ''}
+      <div class="main-grid">
+        <div class="calendar-card">
+          <div class="calendar-toolbar">
+            <div class="month-nav">
+              <button id="prevMonth" aria-label="Mes anterior">&#8249;</button>
+              <h2>${monthLabel(ui.calMonth)} ${ui.calYear}</h2>
+              <button id="nextMonth" aria-label="Mes siguiente">&#8250;</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="newPlanBtn">+ Nueva Planificaci&oacute;n</button>
+          </div>
+          <table class="calendar">
+            <thead><tr>${DAY_NAMES.map(d=>`<th>${d}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${weeks.map(week=>`<tr>${week.map(cell=>dayCellHtml(cell, agenda, todayKey)).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <aside class="side-panels">
+          <div class="important-panel">
+            <h2>Recordatorios</h2>
+            <div class="important-list">
+              ${reminders.length ? reminders.map(p=>reminderRowHtml(p, agenda)).join('') : '<p class="empty-note">A&uacute;n no hay planificaciones en esta agenda.</p>'}
+            </div>
+          </div>
+        </aside>
+      </div>
+      <footer class="app-footer">${fileStatus==='linked' ? `Tus datos se guardan autom&aacute;ticamente en <strong>${escapeHtml(fileHandle.name)}</strong>.` : 'Los datos se guardan en este navegador y en este computador.'}</footer>
+    </div>`;
+
+  document.getElementById('backBtn').addEventListener('click', ()=>{ ui.view='main'; render(); });
+  document.getElementById('newAgendaLink').addEventListener('click', ()=>openNewAgendaModal());
+  document.getElementById('editAgendaLink').addEventListener('click', ()=>openNewAgendaModal(agenda));
+  document.getElementById('deleteAgendaLink').addEventListener('click', ()=>{
+    if(!confirm(`¿Eliminar la agenda "${agenda.name}"?`)) return;
+    const idx = data.agendas.findIndex(a=>a.id===agenda.id);
+    const removed = data.agendas[idx];
+    data.agendas.splice(idx,1);
+    saveData(); ui.view='main'; ui.agendaId=null; render();
+    showUndoToast(`Agenda "${removed.name}" eliminada.`, ()=>{
+      data.agendas.splice(idx,0,removed);
+      saveData(); render();
+    });
+  });
+  document.getElementById('prevMonth').addEventListener('click', ()=>{
+    ui.calMonth--; if(ui.calMonth<0){ ui.calMonth=11; ui.calYear--; } render();
+  });
+  document.getElementById('nextMonth').addEventListener('click', ()=>{
+    ui.calMonth++; if(ui.calMonth>11){ ui.calMonth=0; ui.calYear++; } render();
+  });
+  document.getElementById('newPlanBtn').addEventListener('click', ()=>openNewPlanningModal(agenda.id));
+
+  root.querySelectorAll('td[data-date]').forEach(td=>{
+    td.addEventListener('click', ()=>openDayDetailModal(agenda.id, td.dataset.date));
+  });
+  root.querySelectorAll('.reminder-item[data-date]').forEach(item=>{
+    item.addEventListener('click', ()=>openDayDetailModal(agenda.id, item.dataset.date));
+  });
+}
+
+function dayCellHtml(cell, agenda, todayKey){
+  const key = dateKey(cell.date);
+  const dayPlannings = agenda.plannings.filter(p=>planningOccursOn(p, cell.date));
+  let cls = cell.inMonth ? '' : 'out-month';
+  if(key===todayKey) cls += ' is-today';
+  const maxVisible = 3;
+  const lines = dayPlannings.slice(0, maxVisible).map(p=>{
+    const urgent = (key===todayKey && !p.completado) ? (urgencyOf(p)==='red') : false;
+    const color = CATEGORY_COLORS[p.categoria]||'#999';
+    const label = (p.categoria==='Realización Trabajo' && p.titulo) ? p.titulo : (CATEGORY_SHORT[p.categoria]||p.categoria);
+    const marker = p.completado
+      ? `<svg class="day-plan-check" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#6B9B7C"/><path d="M4.5 8.4l2.3 2.3L11.5 5.4" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      : `<span class="day-plan-dot ${urgent?'urgent':''}" style="background:${color}"></span>`;
+    return `<div class="day-plan-line ${p.completado?'done':''}" title="${escapeHtml(p.titulo || p.categoria)}${p.completado?' (completado)':''}">
+        ${marker}
+        <span class="day-plan-label">${escapeHtml(label)}</span>
+      </div>`;
+  }).join('');
+  const extra = dayPlannings.length - maxVisible;
+  const moreLine = extra > 0 ? `<div class="day-plan-more">+${extra} m&aacute;s</div>` : '';
+  return `<td class="${cls}" data-date="${key}">
+      <div class="day-num">${cell.date.getDate()}</div>
+      <div class="day-dots">${lines}${moreLine}</div>
+    </td>`;
+}
+
+function reminderRowHtml(p, agenda){
+  const urgency = urgencyOf(p);
+  const diff = daysBetween(todayObj(), parseDateStr(p.desde));
+  const sub = reminderSubText(p, urgency, diff);
+  return `<div class="reminder-item u-${urgency}" data-date="${p.desde}">
+      <p class="reminder-title">${escapeHtml(p.titulo || p.categoria)}${p.importante?' &#9733;':''}</p>
+      <p class="reminder-sub">${sub}${formatHorario(p) ? ' &middot; '+escapeHtml(formatHorario(p)) : ''}</p>
+    </div>`;
+}
+
+/* =========================================================
+   NEW PLANNING MODAL
+   ========================================================= */
+function openNewPlanningModal(agendaId, prefillDate, existingPlanning){
+  const isEdit = !!existingPlanning;
+  const cloneList = (arr)=>(arr||[]).map(it=>({...it}));
+  const temp = isEdit ? {
+    items: cloneList(existingPlanning.items),
+    herramientasPedido: cloneList(existingPlanning.herramientasPedido),
+    herramientas: cloneList(existingPlanning.herramientas),
+    checklist: cloneList(existingPlanning.checklist)
+  } : { items:[], herramientasPedido:[], herramientas:[], checklist:[] };
+  const startDate = isEdit ? existingPlanning.desde : (prefillDate||'');
+  const endDate = isEdit ? (existingPlanning.hasta||existingPlanning.desde) : (prefillDate||'');
+
+  const overlay = openModal(`
+    <button class="modal-close">&times;</button>
+    <h2>${isEdit ? 'Editar planificaci&oacute;n' : 'Nueva planificaci&oacute;n'}</h2>
+    <div class="field-row">
+      <div class="field">
+        <label>Desde</label>
+        <input id="planDesde" type="date" value="${startDate}" />
+      </div>
+      <div class="field">
+        <label>Hasta</label>
+        <input id="planHasta" type="date" value="${endDate}" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Hora desde</label>
+        <input id="planHoraInicio" type="time" value="${isEdit?(existingPlanning.horaInicio||''):''}" />
+      </div>
+      <div class="field">
+        <label>Hora hasta</label>
+        <input id="planHoraFin" type="time" value="${isEdit?(existingPlanning.horaFin||''):''}" />
+      </div>
+    </div>
+    <div class="field">
+      <label>Categor&iacute;a</label>
+      <select id="planCategoria">${CATEGORIES.map(c=>`<option value="${c}" ${isEdit&&existingPlanning.categoria===c?'selected':''}>${c}</option>`).join('')}</select>
+    </div>
+    <div id="categoryFields"></div>
+    <div class="field checkbox-row">
+      <input type="checkbox" id="planImportante" ${isEdit&&existingPlanning.importante?'checked':''} />
+      <label style="margin:0;text-transform:none;font-size:13px;font-weight:500;">Marcar como importante</label>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="cancelPlan">Cancelar</button>
+      <button class="btn btn-primary" id="createPlan">${isEdit?'Guardar cambios':'Crear'}</button>
+    </div>`);
+
+  function renderCategoryFields(cat){
+    const el = overlay.querySelector('#categoryFields');
+    const pre = (isEdit && existingPlanning.categoria===cat) ? existingPlanning : {};
+    if(cat==='Pedido Materiales'){
+      el.innerHTML = `
+        <div class="field"><label>Responsable</label><input id="responsableInput" type="text" placeholder="Nombre del responsable" value="${escapeHtml(pre.responsable||'')}" /></div>
+        <div class="field">
+          <label>Materiales a pedir</label>
+          <div class="add-row"><input id="itemNameInput" type="text" placeholder="Nombre del material" /><button type="button" class="btn btn-ghost btn-sm" id="addItemBtn">Agregar</button></div>
+          <ul class="item-list" id="itemList"></ul>
+        </div>
+        <div class="field">
+          <label>Herramientas a pedir</label>
+          <div class="add-row"><input id="toolPedidoNameInput" type="text" placeholder="Nombre de la herramienta" /><button type="button" class="btn btn-ghost btn-sm" id="addToolPedidoBtn">Agregar</button></div>
+          <ul class="item-list" id="toolPedidoList"></ul>
+        </div>`;
+      renderItemList();
+      renderToolPedidoList();
+      overlay.querySelector('#addItemBtn').addEventListener('click', ()=>{
+        const input = overlay.querySelector('#itemNameInput');
+        const val = input.value.trim();
+        if(!val) return;
+        temp.items.push({ id: uid('item'), name: val, status: 'no_pedido' });
+        input.value=''; renderItemList();
+      });
+      overlay.querySelector('#addToolPedidoBtn').addEventListener('click', ()=>{
+        const input = overlay.querySelector('#toolPedidoNameInput');
+        const val = input.value.trim();
+        if(!val) return;
+        temp.herramientasPedido.push({ id: uid('toolp'), name: val, status: 'no_pedido' });
+        input.value=''; renderToolPedidoList();
+      });
+    } else if(cat==='Realización Trabajo'){
+      el.innerHTML = `
+        <div class="field"><label>T&iacute;tulo del trabajo</label><input id="tituloInput" type="text" placeholder="Ej: Instalaci&oacute;n de cielo falso" value="${escapeHtml(pre.titulo||'')}" /></div>
+        <div class="field"><label>Resumen</label><textarea id="resumenInput" placeholder="Describe brevemente el trabajo a realizar">${escapeHtml(pre.resumen||'')}</textarea></div>
+        <div class="field"><label>Ejecutor</label><input id="ejecutorInput" type="text" placeholder="Qui&eacute;n realizar&aacute; la tarea" value="${escapeHtml(pre.ejecutor||'')}" /></div>
+        <div class="field">
+          <label>Herramientas y materiales necesarios</label>
+          <div class="add-row"><input id="toolNameInput" type="text" placeholder="Ej: taladro, cemento..." /><button type="button" class="btn btn-ghost btn-sm" id="addToolBtn">Agregar</button></div>
+          <ul class="item-list" id="toolList"></ul>
+        </div>`;
+      renderToolList();
+      overlay.querySelector('#addToolBtn').addEventListener('click', ()=>{
+        const input = overlay.querySelector('#toolNameInput');
+        const val = input.value.trim();
+        if(!val) return;
+        temp.herramientas.push({ id: uid('tool'), name: val, checked:false });
+        input.value=''; renderToolList();
+      });
+    } else {
+      el.innerHTML = `
+        <div class="field">
+          <label>Checklist (opcional)</label>
+          <div class="add-row"><input id="chkNameInput" type="text" placeholder="Agregar tarea..." /><button type="button" class="btn btn-ghost btn-sm" id="addChkBtn">Agregar</button></div>
+          <ul class="item-list" id="chkList"></ul>
+        </div>
+        <div class="field"><label>Notas</label><textarea id="notasInput" placeholder="Tareas o recordatorios adicionales">${escapeHtml(pre.notas||'')}</textarea></div>`;
+      renderChkList();
+      overlay.querySelector('#addChkBtn').addEventListener('click', ()=>{
+        const input = overlay.querySelector('#chkNameInput');
+        const val = input.value.trim();
+        if(!val) return;
+        temp.checklist.push({ id: uid('chk'), name: val, checked:false });
+        input.value=''; renderChkList();
+      });
+    }
+  }
+  function renderItemList(){
+    const list = overlay.querySelector('#itemList');
+    if(!list) return;
+    list.innerHTML = temp.items.map(it=>`
+      <li class="item-row">
+        <span class="item-name">${escapeHtml(it.name)}</span>
+        <select data-id="${it.id}" class="item-status">
+          <option value="no_pedido" ${it.status==='no_pedido'?'selected':''}>No pedido</option>
+          <option value="en_camino" ${it.status==='en_camino'?'selected':''}>En camino</option>
+          <option value="llego" ${it.status==='llego'?'selected':''}>Lleg&oacute;</option>
+        </select>
+        <button type="button" class="remove-item" data-id="${it.id}">&times;</button>
+      </li>`).join('');
+    list.querySelectorAll('.item-status').forEach(sel=>sel.addEventListener('change', ()=>{
+      const it = temp.items.find(i=>i.id===sel.dataset.id); if(it) it.status = sel.value;
+    }));
+    list.querySelectorAll('.remove-item').forEach(btn=>btn.addEventListener('click', ()=>{
+      temp.items = temp.items.filter(i=>i.id!==btn.dataset.id); renderItemList();
+    }));
+  }
+  function renderToolPedidoList(){
+    const list = overlay.querySelector('#toolPedidoList');
+    if(!list) return;
+    list.innerHTML = temp.herramientasPedido.map(it=>`
+      <li class="item-row">
+        <span class="item-name">${escapeHtml(it.name)}</span>
+        <select data-id="${it.id}" class="toolp-status">
+          <option value="no_pedido" ${it.status==='no_pedido'?'selected':''}>No pedido</option>
+          <option value="en_camino" ${it.status==='en_camino'?'selected':''}>En camino</option>
+          <option value="llego" ${it.status==='llego'?'selected':''}>Lleg&oacute;</option>
+        </select>
+        <button type="button" class="remove-item" data-id="${it.id}">&times;</button>
+      </li>`).join('');
+    list.querySelectorAll('.toolp-status').forEach(sel=>sel.addEventListener('change', ()=>{
+      const it = temp.herramientasPedido.find(i=>i.id===sel.dataset.id); if(it) it.status = sel.value;
+    }));
+    list.querySelectorAll('.remove-item').forEach(btn=>btn.addEventListener('click', ()=>{
+      temp.herramientasPedido = temp.herramientasPedido.filter(i=>i.id!==btn.dataset.id); renderToolPedidoList();
+    }));
+  }
+  function renderToolList(){
+    const list = overlay.querySelector('#toolList');
+    if(!list) return;
+    list.innerHTML = temp.herramientas.map(it=>`
+      <li class="item-row">
+        <input type="checkbox" class="tool-check" data-id="${it.id}" ${it.checked?'checked':''} />
+        <span class="item-name">${escapeHtml(it.name)}</span>
+        <button type="button" class="remove-item" data-id="${it.id}">&times;</button>
+      </li>`).join('');
+    list.querySelectorAll('.tool-check').forEach(cb=>cb.addEventListener('change', ()=>{
+      const it = temp.herramientas.find(i=>i.id===cb.dataset.id); if(it) it.checked = cb.checked;
+    }));
+    list.querySelectorAll('.remove-item').forEach(btn=>btn.addEventListener('click', ()=>{
+      temp.herramientas = temp.herramientas.filter(i=>i.id!==btn.dataset.id); renderToolList();
+    }));
+  }
+  function renderChkList(){
+    const list = overlay.querySelector('#chkList');
+    if(!list) return;
+    list.innerHTML = temp.checklist.map(it=>`
+      <li class="item-row">
+        <input type="checkbox" class="chk-check" data-id="${it.id}" ${it.checked?'checked':''} />
+        <span class="item-name">${escapeHtml(it.name)}</span>
+        <button type="button" class="remove-item" data-id="${it.id}">&times;</button>
+      </li>`).join('');
+    list.querySelectorAll('.chk-check').forEach(cb=>cb.addEventListener('change', ()=>{
+      const it = temp.checklist.find(i=>i.id===cb.dataset.id); if(it) it.checked = cb.checked;
+    }));
+    list.querySelectorAll('.remove-item').forEach(btn=>btn.addEventListener('click', ()=>{
+      temp.checklist = temp.checklist.filter(i=>i.id!==btn.dataset.id); renderChkList();
+    }));
+  }
+
+  renderCategoryFields(isEdit ? existingPlanning.categoria : CATEGORIES[0]);
+  overlay.querySelector('#planCategoria').addEventListener('change', e=>{
+    temp.items=[]; temp.herramientasPedido=[]; temp.herramientas=[]; temp.checklist=[];
+    renderCategoryFields(e.target.value);
+  });
+
+  overlay.querySelector('#cancelPlan').addEventListener('click', ()=>{
+    closeModal();
+    if(isEdit) openDayDetailModal(agendaId, existingPlanning.desde);
+  });
+  overlay.querySelector('#createPlan').addEventListener('click', ()=>{
+    const desde = overlay.querySelector('#planDesde').value;
+    const hasta = overlay.querySelector('#planHasta').value || desde;
+    if(!desde){ overlay.querySelector('#planDesde').focus(); return; }
+    if(hasta < desde){
+      alert('La fecha "Hasta" no puede ser anterior a "Desde". Revisa las fechas.');
+      overlay.querySelector('#planHasta').focus();
+      return;
+    }
+    const categoria = overlay.querySelector('#planCategoria').value;
+    const planning = isEdit ? existingPlanning : { id: uid('plan'), completado:false };
+    planning.desde = desde;
+    planning.hasta = hasta;
+    const newHoraInicio = overlay.querySelector('#planHoraInicio').value;
+    const newHoraFin = overlay.querySelector('#planHoraFin').value;
+    planning.horaInicio = newHoraInicio;
+    planning.horaFin = newHoraFin;
+    if(newHoraInicio || newHoraFin) delete planning.horario;
+    planning.categoria = categoria;
+    planning.importante = overlay.querySelector('#planImportante').checked;
+    delete planning.responsable; delete planning.items; delete planning.herramientasPedido;
+    delete planning.titulo; delete planning.resumen; delete planning.ejecutor; delete planning.herramientas;
+    delete planning.checklist; delete planning.notas;
+    if(categoria==='Pedido Materiales'){
+      planning.responsable = (overlay.querySelector('#responsableInput')||{}).value?.trim() || '';
+      planning.items = temp.items;
+      planning.herramientasPedido = temp.herramientasPedido;
+    } else if(categoria==='Realización Trabajo'){
+      planning.titulo = (overlay.querySelector('#tituloInput')||{}).value?.trim() || '';
+      planning.resumen = (overlay.querySelector('#resumenInput')||{}).value?.trim() || '';
+      planning.ejecutor = (overlay.querySelector('#ejecutorInput')||{}).value?.trim() || '';
+      planning.herramientas = temp.herramientas;
+    } else {
+      planning.checklist = temp.checklist;
+      planning.notas = (overlay.querySelector('#notasInput')||{}).value?.trim() || '';
+    }
+    if(!isEdit){
+      const agenda = getAgenda(agendaId);
+      agenda.plannings.push(planning);
+    }
+    saveData();
+    closeModal();
+    render();
+    if(isEdit) openDayDetailModal(agendaId, planning.desde);
+  });
+}
+
+/* =========================================================
+   DAY DETAIL MODAL
+   ========================================================= */
+function planChecklistArrays(p){
+  const arrays = [];
+  if(p.categoria==='Pedido Materiales'){
+    if(p.items && p.items.length) arrays.push({ list:p.items, kind:'status' });
+    if(p.herramientasPedido && p.herramientasPedido.length) arrays.push({ list:p.herramientasPedido, kind:'status' });
+  } else if(p.categoria==='Realización Trabajo'){
+    if(p.herramientas && p.herramientas.length) arrays.push({ list:p.herramientas, kind:'checked' });
+  } else {
+    if(p.checklist && p.checklist.length) arrays.push({ list:p.checklist, kind:'checked' });
+  }
+  return arrays;
+}
+function planHasPendingItems(p){
+  return planChecklistArrays(p).some(({list,kind})=>
+    list.some(it=> kind==='status' ? it.status!=='llego' : !it.checked)
+  );
+}
+function markAllChecklistComplete(p){
+  planChecklistArrays(p).forEach(({list,kind})=>{
+    list.forEach(it=>{ if(kind==='status') it.status='llego'; else it.checked=true; });
+  });
+}
+
+function openChecklistConfirmModal(onChoice){
+  const overlay = openModal(`
+    <button class="modal-close">&times;</button>
+    <h2>&iquest;Tienes todo lo que necesitas?</h2>
+    <p class="muted" style="margin-bottom:22px; font-size:14px; line-height:1.5;">Vas a marcar esta planificaci&oacute;n como completada. &iquest;Marcamos tambi&eacute;n todo el checklist como listo?</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="checklistNo">No, dejar como est&aacute;</button>
+      <button class="btn btn-primary" id="checklistYes">S&iacute;, tengo todo</button>
+    </div>`);
+  overlay.querySelector('#checklistYes').addEventListener('click', ()=>{ closeModal(); onChoice(true); });
+  overlay.querySelector('#checklistNo').addEventListener('click', ()=>{ closeModal(); onChoice(false); });
+}
+
+function openDayDetailModal(agendaId, dateStr){
+  const agenda = getAgenda(agendaId);
+  const dObj = parseDateStr(dateStr);
+  const dayPlannings = agenda.plannings.filter(p=>planningOccursOn(p, dObj));
+  const overlay = openModal(`
+    <button class="modal-close">&times;</button>
+    <h2>${dObj.getDate()} de ${monthLabel(dObj.getMonth())} ${dObj.getFullYear()}</h2>
+    <div class="day-detail-list" id="dayList"></div>
+    <div class="modal-actions" style="justify-content:flex-start;">
+      <button class="btn btn-primary btn-sm" id="addPlanForDay">+ Nueva planificaci&oacute;n para este d&iacute;a</button>
+    </div>`);
+
+  function renderList(){
+    const listEl = overlay.querySelector('#dayList');
+    const items = agenda.plannings.filter(p=>planningOccursOn(p, dObj));
+    if(!items.length){ listEl.innerHTML = '<p class="empty-note">No hay planificaciones este d&iacute;a.</p>'; return; }
+    listEl.innerHTML = items.map(p=>planCardHtml(p)).join('');
+    listEl.querySelectorAll('[data-done]').forEach(btn=>btn.addEventListener('click', ()=>{
+      const p = agenda.plannings.find(x=>x.id===btn.dataset.done);
+      if(p.completado){
+        p.completado = false;
+        saveData(); render(); renderList();
+      } else if(planHasPendingItems(p)){
+        openChecklistConfirmModal(yes=>{
+          if(yes) markAllChecklistComplete(p);
+          p.completado = true;
+          saveData(); render();
+          openDayDetailModal(agendaId, dateStr);
+        });
+      } else {
+        p.completado = true;
+        saveData(); render(); renderList();
+      }
+    }));
+    listEl.querySelectorAll('[data-edit]').forEach(btn=>btn.addEventListener('click', ()=>{
+      const p = agenda.plannings.find(x=>x.id===btn.dataset.edit);
+      closeModal();
+      openNewPlanningModal(agendaId, null, p);
+    }));
+    listEl.querySelectorAll('[data-star]').forEach(btn=>btn.addEventListener('click', ()=>{
+      const p = agenda.plannings.find(x=>x.id===btn.dataset.star);
+      p.importante = !p.importante; saveData(); render(); renderList();
+    }));
+    listEl.querySelectorAll('[data-del]').forEach(btn=>btn.addEventListener('click', ()=>{
+      if(!confirm('¿Eliminar esta planificación?')) return;
+      const idx = agenda.plannings.findIndex(x=>x.id===btn.dataset.del);
+      const removed = agenda.plannings[idx];
+      agenda.plannings.splice(idx,1);
+      saveData(); render(); renderList();
+      showUndoToast('Planificación eliminada.', ()=>{
+        agenda.plannings.splice(idx,0,removed);
+        saveData(); render(); renderList();
+      });
+    }));
+    listEl.querySelectorAll('.item-status').forEach(sel=>sel.addEventListener('change', ()=>{
+      const p = agenda.plannings.find(x=>x.id===sel.dataset.plan);
+      const arr = sel.dataset.arr==='herramientasPedido' ? p.herramientasPedido : p.items;
+      const it = (arr||[]).find(i=>i.id===sel.dataset.item);
+      if(it){ it.status = sel.value; saveData(); render(); }
+    }));
+    listEl.querySelectorAll('.tool-check, .chk-check').forEach(cb=>cb.addEventListener('change', ()=>{
+      const p = agenda.plannings.find(x=>x.id===cb.dataset.plan);
+      const arr = cb.dataset.kind==='tool' ? p.herramientas : p.checklist;
+      const it = arr.find(i=>i.id===cb.dataset.item);
+      if(it){ it.checked = cb.checked; saveData(); render(); }
+    }));
+  }
+
+  function planCardHtml(p){
+    const color = CATEGORY_COLORS[p.categoria] || '#999';
+    let body = '';
+    if(p.categoria==='Pedido Materiales'){
+      body = `${p.responsable?`<p class="plan-meta">Responsable: ${escapeHtml(p.responsable)}</p>`:''}
+        <p class="plan-meta" style="margin-top:6px;">Materiales</p>
+        <ul class="plan-checklist">${(p.items||[]).map(it=>`
+          <li><span style="flex:1">${escapeHtml(it.name)}</span>
+          <select class="item-status" data-arr="items" data-plan="${p.id}" data-item="${it.id}">
+            <option value="no_pedido" ${it.status==='no_pedido'?'selected':''}>No pedido</option>
+            <option value="en_camino" ${it.status==='en_camino'?'selected':''}>En camino</option>
+            <option value="llego" ${it.status==='llego'?'selected':''}>Lleg&oacute;</option>
+          </select></li>`).join('') || '<li class="muted">Sin materiales listados</li>'}</ul>
+        <p class="plan-meta" style="margin-top:10px;">Herramientas</p>
+        <ul class="plan-checklist">${(p.herramientasPedido||[]).map(it=>`
+          <li><span style="flex:1">${escapeHtml(it.name)}</span>
+          <select class="item-status" data-arr="herramientasPedido" data-plan="${p.id}" data-item="${it.id}">
+            <option value="no_pedido" ${it.status==='no_pedido'?'selected':''}>No pedido</option>
+            <option value="en_camino" ${it.status==='en_camino'?'selected':''}>En camino</option>
+            <option value="llego" ${it.status==='llego'?'selected':''}>Lleg&oacute;</option>
+          </select></li>`).join('') || '<li class="muted">Sin herramientas listadas</li>'}</ul>`;
+    } else if(p.categoria==='Realización Trabajo'){
+      body = `${p.resumen?`<p class="plan-notes">${escapeHtml(p.resumen)}</p>`:''}
+        ${p.ejecutor?`<p class="plan-meta">Ejecutor: ${escapeHtml(p.ejecutor)}</p>`:''}
+        <ul class="plan-checklist">${(p.herramientas||[]).map(it=>`
+          <li><input type="checkbox" class="tool-check" data-kind="tool" data-plan="${p.id}" data-item="${it.id}" ${it.checked?'checked':''} /> ${escapeHtml(it.name)}</li>`).join('') || '<li class="muted">Sin herramientas listadas</li>'}</ul>`;
+    } else {
+      body = `${(p.checklist&&p.checklist.length) ? `<ul class="plan-checklist">${p.checklist.map(it=>`
+          <li><input type="checkbox" class="chk-check" data-kind="chk" data-plan="${p.id}" data-item="${it.id}" ${it.checked?'checked':''} /> ${escapeHtml(it.name)}</li>`).join('')}</ul>` : ''}
+        ${p.notas ? `<p class="plan-notes">${escapeHtml(p.notas)}</p>` : ''}`;
+    }
+    return `<div class="plan-card ${p.completado?'done':''}">
+        <div class="plan-card-top">
+          <span class="plan-cat" style="background:${color}">${escapeHtml(p.categoria)}</span>
+          <div class="plan-actions">
+            <button class="icon-btn" data-done="${p.id}" title="${p.completado?'Marcar como pendiente':'Marcar como lista'}" style="${p.completado?'color:var(--green);':''}">&#10003;</button>
+            <button class="icon-btn" data-edit="${p.id}" title="Editar">&#9998;</button>
+            <button class="icon-btn" data-star="${p.id}" title="Marcar importante">${p.importante?'&#9733;':'&#9734;'}</button>
+            <button class="icon-btn" data-del="${p.id}" title="Eliminar">&#128465;</button>
+          </div>
+        </div>
+        <p class="plan-meta">${escapeHtml(p.desde)}${p.hasta && p.hasta!==p.desde ? ' &rarr; '+escapeHtml(p.hasta) : ''}${formatHorario(p) ? ' &middot; '+escapeHtml(formatHorario(p)) : ''}</p>
+        ${p.titulo ? `<p class="plan-title">${escapeHtml(p.titulo)}</p>` : ''}
+        ${p.completado ? '<p class="plan-done-tag">&#10003; Completado</p>' : ''}
+        ${body}
+      </div>`;
+  }
+
+  renderList();
+  overlay.querySelector('#addPlanForDay').addEventListener('click', ()=>{
+    closeModal();
+    openNewPlanningModal(agendaId, dateStr);
+  });
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+render();
+tryReconnectOnLoad();
+</script>
+</body>
+</html>
